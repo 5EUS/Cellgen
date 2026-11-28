@@ -1,7 +1,8 @@
 {
   "sdk": {
     "version": "10.0.112",
-    "rollForward": "disable",
+    // TODO: switch back to "disable" (exact SDK pin) when marketing starts or sooner, so release builds are reproducible.
+    "rollForward": "latestPatch",
     "allowPrerelease": false
   }
 }
