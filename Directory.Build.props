@@ -16,7 +16,8 @@
     <RunAnalyzers>true</RunAnalyzers>
     <RunAnalyzersDuringLiveAnalysis>true</RunAnalyzersDuringLiveAnalysis>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
-    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- Locked only for the plain restore: a game that references this project and restores for a runtime (an export) adds a per-RID section, which rewrote the committed lock file. -->
+    <RestorePackagesWithLockFile Condition="'$(RuntimeIdentifier)' == '' and '$(RuntimeIdentifiers)' == ''">true</RestorePackagesWithLockFile>
     <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
     <Deterministic>true</Deterministic>
   </PropertyGroup>
