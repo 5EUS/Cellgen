@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 using Cellgen.Generation;
@@ -89,7 +90,7 @@ public static class Requests
     {
         ["index"] = index + 1,
         ["id"] = structure.Id,
-        ["requirement"] = structure.Requirement.ToString().ToUpperInvariant(),
+        ["requirement"] = JsonNamingPolicy.SnakeCaseLower.ConvertName(structure.Requirement.ToString()),
         ["min_count"] = structure.MinCount,
         ["max_count"] = structure.MaxCount,
         ["layer"] = structure.Layer,

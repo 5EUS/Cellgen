@@ -227,7 +227,7 @@ public sealed class InterchangeTests
         Assert.Equal("start", (string?)request["start_tag"]);
         Assert.Equal("shop", (string?)request["structures"]?[0]?["id"]);
         Assert.Equal(1, (int?)request["structures"]?[0]?["index"]);
-        Assert.Equal("OPTIONAL", (string?)request["structures"]?[0]?["requirement"]);
+        Assert.Equal("optional", (string?)request["structures"]?[0]?["requirement"]);
         Assert.Equal(["exit", "start"], ((JsonArray)request["cell_tags"]!).Select(static tag => (string?)tag));
         Assert.Equal("9", (string?)request["rng_seed"]);
     }
