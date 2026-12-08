@@ -18,4 +18,7 @@ public enum NavMarks
 
     /// <summary>Walkable, but never chosen as a spawn point.</summary>
     NoSpawn = 1 << 2,
+
+    /// <summary>The floor of a trench: soldiers here only take idle shots from up on its wall.</summary>
+    Trench = 1 << 3,
 }
